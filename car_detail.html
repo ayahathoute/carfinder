@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}CarFinder | {{ car.brand }} {{ car.model }}{% endblock %}
+
+{% block content %}
+<section class="detail-page">
+    <a class="back-link" href="{{ url_for('index') }}">Retour a la recherche</a>
+
+    <article class="detail-card">
+        <div class="detail-card__header">
+            <div>
+                <p class="eyebrow">Fiche vehicule</p>
+                <h2>{{ car.brand }} {{ car.model }}</h2>
+            </div>
+            <p class="detail-card__price">{{ "{:,.0f}".format(car.price).replace(",", " ") }} EUR</p>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-block">
+                <h3>Informations principales</h3>
+                <ul>
+                    <li>Annee : {{ car.year }}</li>
+                    <li>Puissance : {{ car.horsepower }} ch</li>
+                    <li>Carburant : {{ car.fuel_type }}</li>
+                    <li>Boite : {{ car.transmission }}</li>
+                    <li>Type : {{ car.body_type }}</li>
+                </ul>
+            </div>
+
+            <div class="detail-block">
+                <h3>Consommation et motorisation</h3>
+                <ul>
+                    <li>Motorisation : {{ car.engine }}</li>
+                    <li>Consommation : {{ car.consumption }}</li>
+                </ul>
+            </div>
+
+            <div class="detail-block detail-block--wide">
+                <h3>Options</h3>
+                <ul class="options-list">
+                    {% for option in car.options %}
+                        <li>{{ option }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="detail-block detail-block--wide">
+                <h3>Description</h3>
+                <p>{{ car.description }}</p>
+            </div>
+        </div>
+    </article>
+</section>
+{% endblock %}

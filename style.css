@@ -1,0 +1,672 @@
+:root {
+    --bg: #1e2024;
+    --surface: rgba(36, 39, 44, 0.90);
+    --surface-strong: #2a2d32;
+    --text: #e8e4de;
+    --muted: #9099a8;
+    --accent: #c0203e;
+    --accent-dark: #e8546a;
+    --line: rgba(255, 255, 255, 0.07);
+    --shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+
+    /* Extended tokens */
+    --accent-glow: rgba(192, 32, 62, 0.30);
+    --surface-glass: rgba(30, 32, 36, 0.82);
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.15), 0 12px 32px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.28), 0 28px 60px rgba(0, 0, 0, 0.38);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --transition: 0.28s cubic-bezier(0.22, 0.68, 0, 1.2);
+    --transition-fast: 0.18s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background-color: #16181c;
+    background-image:
+        radial-gradient(ellipse 70% 50% at 10% 0%, rgba(192, 32, 62, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 100%, rgba(100, 16, 32, 0.10) 0%, transparent 55%),
+        linear-gradient(175deg, #1e2024 0%, #18191e 40%, #131518 100%);
+    min-height: 100vh;
+}
+
+/* ─── Noise texture overlay ─── */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ══════════════════════════════════════
+   HERO — cinematic car banner
+══════════════════════════════════════ */
+.hero {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=80&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center 55%;
+    z-index: 0;
+    transform: scale(1.03);
+    transition: transform 8s ease;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(31, 18, 8, 0.10) 0%,
+        rgba(31, 18, 8, 0.28) 40%,
+        rgba(31, 18, 8, 0.72) 80%,
+        rgba(31, 18, 8, 0.88) 100%
+    );
+    z-index: 1;
+}
+
+.hero:hover::before {
+    transform: scale(1.0);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 56px 0 48px;
+}
+
+.hero__content h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+    letter-spacing: -0.04em;
+    color: #fffaf3;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    line-height: 1.1;
+}
+
+.hero__text {
+    max-width: 600px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(255, 245, 230, 0.75);
+    margin-top: 12px;
+}
+
+.eyebrow {
+    margin-bottom: 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(215, 143, 82, 0.95);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ══════════════════════════════════════
+   PAGE SHELL
+══════════════════════════════════════ */
+.page-shell {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+/* ══════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════ */
+.layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    padding-bottom: 60px;
+    margin-top: 24px;
+}
+
+/* ══════════════════════════════════════
+   SHARED SURFACE
+══════════════════════════════════════ */
+.filters,
+.detail-card,
+.car-card,
+.empty-state {
+    background: var(--surface-glass);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgba(255, 248, 235, 0.65);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card), var(--shadow-inset);
+}
+
+/* ══════════════════════════════════════
+   FILTERS PANEL
+══════════════════════════════════════ */
+.filters {
+    padding: 24px;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    background: rgba(28, 30, 35, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Decorative accent bar */
+.filters::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), #e8546a);
+    margin-bottom: 20px;
+}
+
+.filters__form,
+.detail-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.filters label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--accent-dark);
+}
+
+input,
+select,
+button {
+    font: inherit;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(192, 32, 62, 0.18);
+    background: rgba(22, 24, 28, 0.9);
+    color: var(--text);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: rgba(192, 32, 62, 0.5);
+    box-shadow: 0 0 0 3px rgba(192, 32, 62, 0.14);
+}
+
+input::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+.filters__actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+/* ══════════════════════════════════════
+   BUTTONS & LINKS
+══════════════════════════════════════ */
+button,
+.card-link,
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition-fast);
+}
+
+button,
+.card-link {
+    padding: 11px 20px;
+    border: none;
+    background: linear-gradient(135deg, #c0203e 0%, #e05070 50%, #c0203e 100%);
+    background-size: 200% 200%;
+    background-position: 0% 50%;
+    color: white;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 16px var(--accent-glow), 0 1px 4px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+button:hover,
+.card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(192, 32, 62, 0.42), 0 2px 8px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.2);
+    background-position: 100% 50%;
+}
+
+button:active,
+.card-link:active {
+    transform: translateY(0px) scale(0.98);
+}
+
+.back-link {
+    padding: 10px 18px;
+    margin-bottom: 18px;
+    background: rgba(28, 30, 35, 0.92);
+    border: 1px solid rgba(192, 32, 62, 0.25);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    color: var(--accent-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.back-link:hover {
+    background: rgba(36, 38, 44, 1);
+    box-shadow: 0 4px 14px rgba(62, 39, 26, 0.1);
+}
+
+/* ══════════════════════════════════════
+   RESULTS HEADER
+══════════════════════════════════════ */
+.results__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.results__header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+}
+
+.results__header p,
+.car-card__desc,
+.detail-block p,
+.detail-block li {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ══════════════════════════════════════
+   CARS GRID
+══════════════════════════════════════ */
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+/* ══════════════════════════════════════
+   CAR CARD — with image header
+══════════════════════════════════════ */
+.car-card {
+    padding: 0;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+    position: relative;
+}
+
+.car-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Car image area — uses Unsplash source with car keyword */
+.car-card__image {
+    width: 100%;
+    height: 158px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    background: linear-gradient(135deg, #2a2d32 0%, #1e2024 100%);
+    transition: transform 0.6s cubic-bezier(0.22, 0.68, 0, 1.1);
+}
+
+.car-card:hover .car-card__image {
+    transform: scale(1.06);
+}
+
+/* Clipping wrapper so image scale stays inside card */
+.car-card__thumb {
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
+    position: relative;
+}
+
+/* Gradient fade at bottom of image */
+.car-card__thumb::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 56px;
+    background: linear-gradient(to top, rgba(30, 32, 36, 0.96), transparent);
+    pointer-events: none;
+}
+
+/* Card body */
+.car-card__body {
+    padding: 16px 20px 20px;
+}
+
+.car-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.car-card__meta {
+    margin: 8px 0;
+    padding-left: 16px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.car-card h3 {
+    margin: 0 0 2px;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+}
+
+.car-card__price {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.car-card__desc {
+    font-size: 0.88rem;
+    margin: 8px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-link {
+    margin-top: 14px;
+    width: 100%;
+    font-size: 0.86rem;
+}
+
+/* ══════════════════════════════════════
+   PILLS & TAGS
+══════════════════════════════════════ */
+.pill,
+.year {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(192, 32, 62, 0.15);
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border: 1px solid rgba(192, 32, 62, 0.28);
+    white-space: nowrap;
+}
+
+/* ══════════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════════ */
+.empty-state {
+    padding: 48px 28px;
+    text-align: center;
+}
+
+.empty-state::before {
+    content: "🚗";
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    opacity: 0.4;
+}
+
+/* ══════════════════════════════════════
+   DETAIL PAGE
+══════════════════════════════════════ */
+.detail-page {
+    padding-bottom: 60px;
+}
+
+.detail-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Hero image on detail page */
+.detail-card__hero {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center 60%;
+    display: block;
+    background: linear-gradient(135deg, #2a2d32 0%, #1e2024 100%);
+}
+
+.detail-card__hero-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
+}
+
+.detail-card__hero-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, rgba(30, 32, 36, 0.97), transparent);
+    pointer-events: none;
+}
+
+.detail-card__inner {
+    padding: 28px;
+}
+
+.detail-card__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.detail-card h2 {
+    margin: 0 0 4px;
+    font-size: 1.9rem;
+    letter-spacing: -0.03em;
+}
+
+.detail-card__price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    white-space: nowrap;
+}
+
+/* ══════════════════════════════════════
+   DETAIL GRID
+══════════════════════════════════════ */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.detail-block {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--surface-strong);
+    border: 1px solid rgba(192, 32, 62, 0.1);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.detail-block:hover {
+    border-color: rgba(192, 32, 62, 0.28);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.detail-block h3 {
+    margin: 0 0 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 700;
+}
+
+.detail-block--wide {
+    grid-column: span 2;
+}
+
+.options-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.8;
+}
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(192, 32, 62, 0.3);
+    border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(192, 32, 62, 0.55);
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.car-card {
+    animation: fadeUp 0.4s ease both;
+}
+
+/* Stagger animation on cards */
+.cars-grid .car-card:nth-child(1) { animation-delay: 0.04s; }
+.cars-grid .car-card:nth-child(2) { animation-delay: 0.08s; }
+.cars-grid .car-card:nth-child(3) { animation-delay: 0.12s; }
+.cars-grid .car-card:nth-child(4) { animation-delay: 0.16s; }
+.cars-grid .car-card:nth-child(5) { animation-delay: 0.20s; }
+.cars-grid .car-card:nth-child(6) { animation-delay: 0.24s; }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        position: static;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-block--wide {
+        grid-column: auto;
+    }
+
+    .hero {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        min-height: 300px;
+    }
+
+    .page-shell,
+    .hero__content {
+        width: min(100% - 20px, 1180px);
+    }
+
+    .results__header,
+    .detail-card__header,
+    .car-card__top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .detail-card__hero {
+        height: 220px;
+    }
+
+    .cars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ══════════════════════════════════════
+   UTILITY — image helper class
+   Usage: <img class="car-img" src="...">
+   Unsplash URLs recommendation for cards:
+   https://images.unsplash.com/photo-{ID}?w=480&h=300&q=75&auto=format&fit=crop
+══════════════════════════════════════ */
+.car-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

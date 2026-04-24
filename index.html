@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+
+{% block title %}CarFinder | Recherche{% endblock %}
+
+{% block content %}
+<section class="layout">
+    <aside class="filters">
+        <h2>Filtres</h2>
+        <form method="get" class="filters__form">
+            <label>
+                Budget max (EUR)
+                <input type="number" name="max_price" value="{{ active_filters.max_price }}" placeholder="Ex: 25000">
+            </label>
+
+            <label>
+                Chevaux min
+                <input type="number" name="min_horsepower" value="{{ active_filters.min_horsepower }}" placeholder="Ex: 100">
+            </label>
+
+            <label>
+                Chevaux max
+                <input type="number" name="max_horsepower" value="{{ active_filters.max_horsepower }}" placeholder="Ex: 180">
+            </label>
+
+            <label>
+                Marque
+                <select name="brand">
+                    <option value="">Toutes</option>
+                    {% for brand in filter_choices.brands %}
+                        <option value="{{ brand }}" {% if active_filters.brand == brand %}selected{% endif %}>{{ brand }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Modele
+                <select name="model">
+                    <option value="">Tous</option>
+                    {% for model in filter_choices.models %}
+                        <option value="{{ model }}" {% if active_filters.model == model %}selected{% endif %}>{{ model }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Carburant
+                <select name="fuel_type">
+                    <option value="">Tous</option>
+                    {% for fuel_type in filter_choices.fuel_types %}
+                        <option value="{{ fuel_type }}" {% if active_filters.fuel_type == fuel_type %}selected{% endif %}>{{ fuel_type }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Boite
+                <select name="transmission">
+                    <option value="">Toutes</option>
+                    {% for transmission in filter_choices.transmissions %}
+                        <option value="{{ transmission }}" {% if active_filters.transmission == transmission %}selected{% endif %}>{{ transmission }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <div class="filters__actions">
+                <button type="submit">Filtrer</button>
+                <a href="{{ url_for('index') }}">Reinitialiser</a>
+            </div>
+        </form>
+    </aside>
+
+    <section class="results">
+        <div class="results__header">
+            <h2>Resultats</h2>
+            <p>{{ total_results }} voiture(s) trouvee(s)</p>
+        </div>
+
+        <div class="cars-grid">
+            {% for car in cars %}
+                <article class="car-card">
+                    <div class="car-card__top">
+                        <span class="pill">{{ car.body_type }}</span>
+                        <span class="year">{{ car.year }}</span>
+                    </div>
+                    <h3>{{ car.brand }} {{ car.model }}</h3>
+                    <p class="car-card__price">{{ "{:,.0f}".format(car.price).replace(",", " ") }} EUR</p>
+                    <ul class="car-card__meta">
+                        <li>{{ car.horsepower }} ch</li>
+                        <li>{{ car.fuel_type }}</li>
+                        <li>{{ car.transmission }}</li>
+                    </ul>
+                    <p class="car-card__desc">{{ car.description }}</p>
+                    <a class="card-link" href="{{ url_for('car_detail', car_id=car.id) }}">Voir les details</a>
+                </article>
+            {% else %}
+                <div class="empty-state">
+                    <h3>Aucun resultat</h3>
+                    <p>Essayez d'elargir les criteres pour voir plus de voitures.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

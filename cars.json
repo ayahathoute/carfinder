@@ -1,0 +1,192 @@
+[
+  {
+    "id": 1,
+    "brand": "Porsche",
+    "model": "911",
+    "year": 2024,
+    "price": 165000,
+    "horsepower": 385,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "Coupé",
+    "engine": "3.0L twin-turbo flat-6",
+    "consumption": "10.1 L/100 km",
+    "options": [
+      "Ecran tactile",
+      "Radar de recul",
+      "Regulateur de vitesse adaptatif"
+    ],
+    "description": "Voiture de sport iconique offrant des performances exceptionnelles et un design intemporel."
+  },
+  {
+    "id": 2,
+    "brand": "Bugatti",
+    "model": "Chiron",
+    "year": 2023,
+    "price": 3000000,
+    "horsepower": 1500,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "Coupé",
+    "engine": "8.0L quad-turbo W16",
+    "consumption": "22 L/100 km",
+    "options": [
+      "Mode vitesse maximale",
+      "Freins carbone-céramique",
+      "Interieur cuir premium"
+    ],
+    "description": "Hypercar de luxe ultra-performante, parmi les voitures les plus rapides au monde."
+  },
+  {
+    "id": 3,
+    "brand": "BMW",
+    "model": "M5 CS",
+    "year": 2024,
+    "price": 180000,
+    "horsepower": 635,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "Berline",
+    "engine": "4.4L V8 bi-turbo",
+    "consumption": "11.5 L/100 km",
+    "options": [
+      "Mode sport+",
+      "Sieges carbone",
+      "Ecran digital"
+    ],
+    "description": "Berline sportive ultra-puissante combinant luxe et performances extrêmes."
+  },
+  {
+    "id": 4,
+    "brand": "Audi",
+    "model": "RS6 Avant",
+    "year": 2024,
+    "price": 140000,
+    "horsepower": 600,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "Break",
+    "engine": "4.0L V8 bi-turbo",
+    "consumption": "12 L/100 km",
+    "options": [
+      "Quattro AWD",
+      "Suspension adaptative",
+      "Virtual cockpit"
+    ],
+    "description": "Break de luxe alliant praticite, puissance et design agressif."
+  },
+  {
+    "id": 5,
+    "brand": "Mercedes",
+    "model": "Classe G",
+    "year": 2024,
+    "price": 170000,
+    "horsepower": 585,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "SUV",
+    "engine": "4.0L V8 biturbo",
+    "consumption": "13 L/100 km",
+    "options": [
+      "4MATIC",
+      "Interieur cuir",
+      "Camera 360"
+    ],
+    "description": "SUV de luxe emblématique avec des capacités tout-terrain et un confort premium."
+  },
+  {
+    "id": 6,
+    "brand": "Lamborghini",
+    "model": "Urus",
+    "year": 2023,
+    "price": 230000,
+    "horsepower": 650,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "SUV",
+    "engine": "4.0L V8 biturbo",
+    "consumption": "12.7 L/100 km",
+    "options": [
+      "Mode off-road",
+      "Ecran tactile double",
+      "Sieges sport"
+    ],
+    "description": "SUV super sport offrant des performances impressionnantes et un luxe extrême."
+  },
+  {
+    "id": 7,
+    "brand": "Ferrari",
+    "model": "SF90 Stradale",
+    "year": 2024,
+    "price": 450000,
+    "horsepower": 1000,
+    "fuel_type": "Hybride",
+    "transmission": "Automatique",
+    "body_type": "Coupé",
+    "engine": "4.0L V8 + 3 moteurs électriques",
+    "consumption": "6.1 L/100 km",
+    "options": [
+      "Mode electrique",
+      "Launch control",
+      "Freins carbone"
+    ],
+    "description": "Supercar hybride combinant puissance extrême et technologie de pointe."
+  },
+  {
+    "id": 8,
+    "brand": "Rolls-Royce",
+    "model": "Cullinan",
+    "year": 2023,
+    "price": 350000,
+    "horsepower": 571,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "SUV",
+    "engine": "6.75L V12",
+    "consumption": "15 L/100 km",
+    "options": [
+      "Toit etoile",
+      "Sieges massants",
+      "Systeme audio premium"
+    ],
+    "description": "SUV ultra-luxueux offrant un confort inégalé et une finition artisanale."
+  },
+  {
+    "id": 9,
+    "brand": "Bentley",
+    "model": "Continental GT",
+    "year": 2024,
+    "price": 250000,
+    "horsepower": 550,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "Coupé",
+    "engine": "4.0L V8",
+    "consumption": "11.9 L/100 km",
+    "options": [
+      "Interieur bois noble",
+      "Sieges chauffants",
+      "Systeme audio haut de gamme"
+    ],
+    "description": "Grand tourisme de luxe combinant elegance, confort et performances."
+  },
+  {
+    "id": 10,
+    "brand": "Aston Martin",
+    "model": "DB11",
+    "year": 2023,
+    "price": 220000,
+    "horsepower": 528,
+    "fuel_type": "Essence",
+    "transmission": "Automatique",
+    "body_type": "Coupé",
+    "engine": "4.0L V8 biturbo",
+    "consumption": "10.7 L/100 km",
+    "options": [
+      "Navigation premium",
+      "Sieges sport cuir",
+      "Mode GT"
+    ],
+    "description": "Voiture de luxe britannique alliant style raffine et performances puissantes."
+  }
+]
